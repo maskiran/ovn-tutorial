@@ -37,11 +37,11 @@ sb set-connection "ptcp:6642:$central_ip"
 nb show
 # Show the TCP listener configured in the Southbound DB.
 sb get-connection
-# Verify that Linux is actually listening on TCP port 6642 at the vzNAT address.
+# Verify that Linux is actually listening on TCP port 6642 at the user-v2 address.
 vm ovn-central sudo ss -lntp 'sport = :6642'
 ```
 
-An empty `nb show` is normal. The listener should be on the discovered vzNAT address of `ovn-central` on port `6642`. Here `ptcp` means listen for TCP connections. Keep this listener on the vzNAT interface.
+An empty `nb show` is normal. The listener should be on the discovered user-v2 address of `ovn-central` on port `6642`. Here `ptcp` means listen for TCP connections. Keep this listener on the user-v2 interface.
 
 ### Install and configure the chassis
 

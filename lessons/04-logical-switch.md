@@ -16,7 +16,7 @@ Figure 4A. One logical switch, two physical locations
                     veth-alice                        veth-bob
                       |                              |
                     br-int ===== Geneve tunnel ==== br-int
-                      |       over Lima vzNAT        |
+                      |       over Lima user-v2      |
                     h1 IP                          h2 IP
 ```
 

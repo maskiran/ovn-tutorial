@@ -32,7 +32,7 @@ Run these when you want to go deeper. Each lesson lists its prerequisites and ho
 
 [13. Configure DHCP for workloads](lessons/13-dhcp.md) shows Alice, Bob, and Carol getting their IPv4 addresses and gateways from OVN.
 
-Allow 8 GiB of configured guest RAM in total, plus memory for macOS, and space for four sparse guest disks (12 GiB virtual capacity each). The lessons target Lima 2.3.x and Ubuntu 26.04 LTS. Workloads use IPv4. The four VMs connect over Lima’s built-in `vzNAT` network.
+Allow 8 GiB of configured guest RAM in total, plus memory for macOS, and space for four sparse guest disks (12 GiB virtual capacity each). The lessons target Lima 2.3.x and Ubuntu 26.04 LTS. Workloads use IPv4. The four VMs connect over Lima’s built-in `user-v2` network.
 
 All figures and helpers live in this repository. Open this file in a Markdown preview for the illustrated figures.
 

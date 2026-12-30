@@ -8,7 +8,7 @@
 <text x="480.0" y="123.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#172C42" text-anchor="middle">ovn-central / Lima virtual machine</text>
 <text x="480.0" y="144.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#41576E" text-anchor="middle">NB DB • northd • SB DB</text>
 <rect x="140" y="205" width="680" height="55" rx="10" fill="#EDF1F5" stroke="#64748B" stroke-width="1.8"/>
-<text x="480.0" y="229.5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#172C42" text-anchor="middle">Lima vzNAT network</text>
+<text x="480.0" y="229.5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#172C42" text-anchor="middle">Lima user-v2 network</text>
 <text x="480.0" y="250.5" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#41576E" text-anchor="middle">Shared, routable guest IPs; Geneve over UDP 6081</text>
 <path d="M480 164 L480 205" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#arr)" stroke-dasharray="6 5"/>
 <rect x="505.5" y="174" width="89" height="18" rx="5" fill="#F7FAFD"/>

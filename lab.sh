@@ -12,9 +12,9 @@ sb() {
 }
 
 underlay_ip() {
-    vm "$1" ip -o -4 addr show dev "${OVN_LAB_IFACE:-lima0}" scope global |
-        awk '
-            $3 == "inet" {
+    vm "$1" ip -o -4 addr show scope global |
+        awk -v prefix="${OVN_LAB_PREFIX:-192.168.104}." '
+            $3 == "inet" && index($4, prefix) == 1 {
                 split($4, address, "/")
                 result = address[1]
                 count++
