@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="510" viewBox="0 0 960 510" role="img" aria-label="Manual overlay: a loop-free tunnel tree">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#526479"/></marker><marker id="greenarr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#16834A"/></marker></defs>
+<rect width="960" height="510" rx="18" fill="#F7FAFD"/>
+<rect x="1" y="1" width="958" height="508" rx="18" fill="none" stroke="#C8D2DD"/>
+<text x="30" y="38" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#172C42" text-anchor="start">Manual overlay: a loop-free tunnel tree</text>
+<text x="30" y="64" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#526479" text-anchor="start">Outer transport is the Lima underlay; three namespaces share the inner Ethernet network.</text>
+<rect x="365" y="95" width="230" height="66" rx="10" fill="#E4F8ED" stroke="#16834A" stroke-width="1.8"/>
+<text x="480.0" y="125.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#172C42" text-anchor="middle">h1 / br-tunnel</text>
+<text x="480.0" y="146.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#41576E" text-anchor="middle">Hub: tun-a / .11</text>
+<rect x="50" y="320" width="250" height="76" rx="10" fill="#E4F8ED" stroke="#16834A" stroke-width="1.8"/>
+<text x="175.0" y="355.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#172C42" text-anchor="middle">h2 / br-tunnel</text>
+<text x="175.0" y="376.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#41576E" text-anchor="middle">tun-b • 172.22.100.12</text>
+<rect x="660" y="320" width="250" height="76" rx="10" fill="#E4F8ED" stroke="#16834A" stroke-width="1.8"/>
+<text x="785.0" y="355.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#172C42" text-anchor="middle">h3 / br-tunnel</text>
+<text x="785.0" y="376.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#41576E" text-anchor="middle">tun-c • 172.22.100.13</text>
+<path d="M400 161 L175 320" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+<rect x="201.0" y="207" width="110" height="18" rx="5" fill="#F7FAFD"/>
+<text x="256" y="220" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#2563EB" text-anchor="middle">tunnel key 100</text>
+<path d="M560 161 L785 320" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+<rect x="649.0" y="207" width="110" height="18" rx="5" fill="#F7FAFD"/>
+<text x="704" y="220" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#2563EB" text-anchor="middle">tunnel key 100</text>
+<rect x="320" y="320" width="320" height="76" rx="10" fill="#FFF1D9" stroke="#BD6B12" stroke-width="1.8"/>
+<text x="480.0" y="346.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#172C42" text-anchor="middle">Outer packet</text>
+<text x="480.0" y="367.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#41576E" text-anchor="middle">IP(H2→H1) / UDP / VNI 100</text>
+<text x="480.0" y="385.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#41576E" text-anchor="middle">inner Ethernet + IP + ICMP</text>
+<text x="480.0" y="489" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#526479" text-anchor="middle">VXLAN UDP 4789 → Geneve UDP 16081. Do not add a third tunnel edge with NORMAL switching.</text>
+</svg>

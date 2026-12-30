@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="Four Lima VMs, one IP underlay">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#526479"/></marker><marker id="greenarr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#16834A"/></marker></defs>
+<rect width="960" height="560" rx="18" fill="#F7FAFD"/>
+<rect x="1" y="1" width="958" height="558" rx="18" fill="none" stroke="#C8D2DD"/>
+<text x="30" y="38" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#172C42" text-anchor="start">Four Lima VMs, one IP underlay</text>
+<text x="30" y="64" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#526479" text-anchor="start">Target architecture: three compute hosts, separate central control plane</text>
+<rect x="340" y="88" width="280" height="76" rx="10" fill="#F1E9FF" stroke="#8054CA" stroke-width="1.8"/>
+<text x="480.0" y="123.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#172C42" text-anchor="middle">ovn-central / Lima virtual machine</text>
+<text x="480.0" y="144.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#41576E" text-anchor="middle">NB DB • northd • SB DB</text>
+<rect x="140" y="205" width="680" height="55" rx="10" fill="#EDF1F5" stroke="#64748B" stroke-width="1.8"/>
+<text x="480.0" y="229.5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#172C42" text-anchor="middle">Lima vzNAT network</text>
+<text x="480.0" y="250.5" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#41576E" text-anchor="middle">Shared, routable guest IPs; Geneve over UDP 6081</text>
+<path d="M480 164 L480 205" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#arr)" stroke-dasharray="6 5"/>
+<rect x="505.5" y="174" width="89" height="18" rx="5" fill="#F7FAFD"/>
+<text x="550" y="187" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#64748B" text-anchor="middle">SB TCP 6642</text>
+<rect x="40" y="300" width="260" height="207" rx="12" fill="none" stroke="#9AAABD" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="52" y="320" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526479" text-anchor="start">ovn-h1  /  Lima virtual machine</text>
+<path d="M170 260 L170 330" fill="none" stroke="#64748B" stroke-width="2.2"/>
+<rect x="68" y="331" width="204" height="47" rx="10" fill="#F1E9FF" stroke="#8054CA" stroke-width="1.8"/>
+<text x="170.0" y="360.5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#172C42" text-anchor="middle">ovn-controller</text>
+<rect x="68" y="395" width="204" height="43" rx="10" fill="#E4F8ED" stroke="#16834A" stroke-width="1.8"/>
+<text x="170.0" y="422.5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#172C42" text-anchor="middle">OVS • br-int</text>
+<path d="M170 378 L170 395" fill="none" stroke="#64748B" stroke-width="2.2"/>
+<rect x="68" y="461" width="204" height="34" rx="10" fill="#E5F1FF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="170" y="484" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#172C42" text-anchor="middle">Alice namespace</text>
+<path d="M170 438 L170 461" fill="none" stroke="#64748B" stroke-width="2.2"/>
+<rect x="350" y="300" width="260" height="207" rx="12" fill="none" stroke="#9AAABD" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="362" y="320" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526479" text-anchor="start">ovn-h2  /  Lima virtual machine</text>
+<path d="M480 260 L480 330" fill="none" stroke="#64748B" stroke-width="2.2"/>
+<rect x="378" y="331" width="204" height="47" rx="10" fill="#F1E9FF" stroke="#8054CA" stroke-width="1.8"/>
+<text x="480.0" y="360.5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#172C42" text-anchor="middle">ovn-controller</text>
+<rect x="378" y="395" width="204" height="43" rx="10" fill="#E4F8ED" stroke="#16834A" stroke-width="1.8"/>
+<text x="480.0" y="422.5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#172C42" text-anchor="middle">OVS • br-int</text>
+<path d="M480 378 L480 395" fill="none" stroke="#64748B" stroke-width="2.2"/>
+<rect x="378" y="461" width="204" height="34" rx="10" fill="#E5F1FF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="480" y="484" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#172C42" text-anchor="middle">Bob namespace</text>
+<path d="M480 438 L480 461" fill="none" stroke="#64748B" stroke-width="2.2"/>
+<rect x="660" y="300" width="260" height="207" rx="12" fill="none" stroke="#9AAABD" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="672" y="320" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526479" text-anchor="start">ovn-h3  /  Lima virtual machine</text>
+<path d="M790 260 L790 330" fill="none" stroke="#64748B" stroke-width="2.2"/>
+<rect x="688" y="331" width="204" height="47" rx="10" fill="#F1E9FF" stroke="#8054CA" stroke-width="1.8"/>
+<text x="790.0" y="360.5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#172C42" text-anchor="middle">ovn-controller</text>
+<rect x="688" y="395" width="204" height="43" rx="10" fill="#E4F8ED" stroke="#16834A" stroke-width="1.8"/>
+<text x="790.0" y="422.5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#172C42" text-anchor="middle">OVS • br-int</text>
+<path d="M790 378 L790 395" fill="none" stroke="#64748B" stroke-width="2.2"/>
+<rect x="688" y="461" width="204" height="34" rx="10" fill="#E5F1FF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="790" y="484" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#172C42" text-anchor="middle">Carol namespace</text>
+<path d="M790 438 L790 461" fill="none" stroke="#64748B" stroke-width="2.2"/>
+<text x="480.0" y="539" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#526479" text-anchor="middle">Control traffic uses the underlay; workload packets do not pass through ovn-central.</text>
+</svg>
