@@ -8,7 +8,9 @@
 
 *Figure 4A. One logical switch, two physical locations.*
 
-In Figure 4A, **blue** is a logical Layer 2 switch. Each logical switch port (LSP) describes a place where a workload can connect. A chassis binds a logical port when its controller sees a local OVS interface with an `iface-id` equal to that port's name.
+The top of Figure 4A is what we define in **Northbound**. We create a Layer 2 switch called `blue` and give it two named logical switch ports (LSPs), `alice-lsp` and `bob-lsp`. At this stage, the ports are reserved for the workloads. OVN creates corresponding records in Southbound so the host controllers can find them.
+
+The bottom of the figure is where we plug in the workloads. On `ovn-h1`, Alice’s `eth0` connects through a veth pair to `veth-alice`, which we attach to `br-int`. We set `iface-id=alice-lsp` on `veth-alice` to tell OVN which logical port goes with that interface. The controller matches the two names and records in Southbound that `alice-lsp` is attached on `ovn-h1`. That association is the **port binding**. Bob’s port is bound the same way on `ovn-h2`.
 
 ### Describe the network in Northbound
 
