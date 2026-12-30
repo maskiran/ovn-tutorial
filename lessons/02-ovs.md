@@ -6,14 +6,7 @@
 
 `red` and `yellow` are names for two temporary Linux network namespaces inside `ovn-h1`. Think of them as two guest VMs on the same host. Each has its own `eth0` and IPv4 address. We use them to test whether a single OVS bridge can carry traffic between two local workloads. The names are just labels.
 
-```text
-Figure 2A. Two workloads connected to one OVS bridge on ovn-h1
-
- [ red namespace ]                                    [ yellow namespace ]
- [ 172.20.1.11   ]                                    [ 172.20.1.12      ]
-        eth0 ==== veth-red -- [ br-ovs ] -- veth-yellow ==== eth0
-             veth pair          OVS bridge              veth pair
-```
+![Figure 2A. Two workloads connected to one OVS bridge on ovn-h1](../images/ovs-local-switch.svg)
 
 The two veth pairs in Figure 2A connect separate network stacks. OVS sees `veth-red` and `veth-yellow` as interfaces attached to bridge ports. Linux gives each workload its own `eth0`. Both IPs are in one /24, so they can exchange frames without a gateway.
 
@@ -92,12 +85,7 @@ sudo ovs-appctl fdb/show br-ovs
 
 ### Read the results
 
-```text
-Figure 2B. Three views of the same switch
-ovs-vsctl       -> OVSDB configuration -> which interfaces belong to br-ovs?
-ovs-ofctl       -> OpenFlow rules      -> what actions can br-ovs apply?
-ovs-appctl fdb  -> learned MAC table   -> which port leads to each source MAC?
-```
+![Figure 2B. OVSDB configuration, OpenFlow rules, and the learned MAC table](../images/ovs-switch-views.svg)
 
 Use Figure 2B to distinguish configuration, forwarding rules and learned state. The `NORMAL` action handles ordinary switching in this example. When an ARP request arrives, OVS learns its source MAC on that ingress port and floods the broadcast. The reply lets the switch learn yellow's source MAC. Later traffic to a learned MAC can be sent to just its port. Compare the port numbers from `ovs-ofctl show` with the MAC table. `ip neigh` shows red's own IP-to-MAC cache.
 
@@ -105,13 +93,7 @@ Use Figure 2B to distinguish configuration, forwarding rules and learned state. 
 
 ### Optional lab: isolate the ports with VLANs
 
-```text
-Figure 2C. Two VLANs on the same bridge
-
- red/eth0    == veth-red    (access VLAN 10) --+
-                                              +-- br-ovs
- yellow/eth0 == veth-yellow (access VLAN 20) --+
-```
+![Figure 2C. Red and yellow separated into VLANs 10 and 20 on br-ovs](../images/ovs-access-vlans.svg)
 
 In Figure 2C, both namespaces still have addresses in `172.20.1.0/24`. OVS puts each port into a different Layer 2 broadcast domain, so red's ARP broadcast cannot reach yellow. The namespace sends ordinary untagged Ethernet frames. The access port assigns the VLAN inside OVS. To carry multiple VLANs between switches, you would use a **trunk**, which can carry frames with 802.1Q VLAN tags.
 
@@ -135,19 +117,7 @@ sudo ovs-vsctl clear Port veth-red tag -- clear Port veth-yellow tag
 
 So far, `br-ovs` has been forwarding frames as a learning switch. An **OpenFlow rule** lets you tell OVS what to do with a particular kind of packet. A rule has a **match**, which describes the packets it applies to, and an **action**, which tells OVS what to do with them. When multiple rules in the same table match, OVS uses the one with the highest priority.
 
-```text
-Figure 2D. Why red can learn yellow's MAC but cannot ping it
-
- red/eth0              br-ovs, OpenFlow table 0             yellow/eth0
- 172.20.1.11                ingress: veth-red              172.20.1.12
-      |                            |                              |
-      +-- ARP: who has .12? -----> priority 100: no match         |
-                                   priority   0: NORMAL --------> |
-      <-------------------- ARP reply with yellow's MAC ----------+
-      |                                                           |
-      +-- ICMP echo request -----> priority 100: DROP        no packet
-                                   priority   0: not used
-```
+![Figure 2D. ARP reaches yellow, but the OpenFlow rule drops red’s ping](../images/ovs-openflow-ping.svg)
 
 In Figure 2D, `NORMAL` means ordinary learning-switch behavior. The priority-0 rule matches everything, so it handles ARP. The priority-100 rule matches IPv4 ICMP traffic only when it enters through `veth-red`. Both rules match red's ping request, so the priority-100 rule wins and yellow never receives it.
 

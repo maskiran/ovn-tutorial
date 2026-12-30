@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="title description">
+<title id="title">Two VLANs on the same OVS bridge</title>
+<desc id="description">Red is on access VLAN 10, yellow is on access VLAN 20, and both have IPs in the same subnet.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#435b72"/></marker></defs>
+<rect x="1" y="1" width="958" height="342" rx="18" fill="#f6f9fd" stroke="#c5d4e4" stroke-width="1.5"/>
+<text x="32" y="45" fill="#172c42" text-anchor="start" font-size="25" font-weight="700" font-family="system-ui, Arial, sans-serif">Two VLANs on the same OVS bridge</text>
+<rect x="416" y="82" width="512" height="232" rx="12" fill="#fff" stroke="#aabed3" stroke-width="1.5"/>
+<text x="438" y="110" fill="#172c42" text-anchor="start" font-size="17" font-weight="700" font-family="system-ui, Arial, sans-serif">br-ovs · one bridge</text>
+<rect x="32" y="132" width="156" height="66" rx="12" fill="#fff0ef" stroke="#d58c89" stroke-width="1.5"/>
+<rect x="32" y="216" width="156" height="66" rx="12" fill="#fff7df" stroke="#d4ad55" stroke-width="1.5"/>
+<text x="110" y="160" fill="#a33635" text-anchor="middle" font-size="16" font-weight="700" font-family="ui-monospace, Menlo, monospace">red / eth0</text>
+<text x="110" y="244" fill="#735414" text-anchor="middle" font-size="16" font-weight="700" font-family="ui-monospace, Menlo, monospace">yellow / eth0</text>
+<text x="110" y="180" fill="#435b72" text-anchor="middle" font-size="14" font-weight="400" font-family="ui-monospace, Menlo, monospace">172.20.1.11/24</text>
+<text x="110" y="264" fill="#435b72" text-anchor="middle" font-size="14" font-weight="400" font-family="ui-monospace, Menlo, monospace">172.20.1.12/24</text>
+<path d="M188 165 H438" fill="none" stroke="#637a91" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M188 249 H438" fill="none" stroke="#637a91" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="302" y="151" fill="#172c42" text-anchor="middle" font-size="15" font-weight="650" font-family="ui-monospace, Menlo, monospace">veth-red</text>
+<text x="302" y="235" fill="#172c42" text-anchor="middle" font-size="15" font-weight="650" font-family="ui-monospace, Menlo, monospace">veth-yellow</text>
+<rect x="438" y="132" width="467" height="66" rx="12" fill="#fff0ef" stroke="#d58c89" stroke-width="1.5"/>
+<rect x="438" y="216" width="467" height="66" rx="12" fill="#fff7df" stroke="#d4ad55" stroke-width="1.5"/>
+<text x="457" y="160" fill="#a33635" text-anchor="start" font-size="17" font-weight="700" font-family="system-ui, Arial, sans-serif">Access VLAN 10</text>
+<text x="457" y="244" fill="#735414" text-anchor="start" font-size="17" font-weight="700" font-family="system-ui, Arial, sans-serif">Access VLAN 20</text>
+<text x="457" y="181" fill="#435b72" text-anchor="start" font-size="15" font-weight="400" font-family="system-ui, Arial, sans-serif">Red’s ARP broadcast stays in VLAN 10.</text>
+<text x="457" y="265" fill="#435b72" text-anchor="start" font-size="15" font-weight="400" font-family="system-ui, Arial, sans-serif">Yellow receives traffic on VLAN 20.</text>
+</svg>

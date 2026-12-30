@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img" aria-labelledby="title description">
+<title id="title">Why ARP works while the ping fails</title>
+<desc id="description">ARP uses the priority-zero NORMAL rule and the reply reaches red. The ICMP echo request matches the priority-100 drop rule.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#435b72"/></marker></defs>
+<rect x="1" y="1" width="958" height="448" rx="18" fill="#f6f9fd" stroke="#c5d4e4" stroke-width="1.5"/>
+<text x="32" y="45" fill="#172c42" text-anchor="start" font-size="25" font-weight="700" font-family="system-ui, Arial, sans-serif">Why ARP works while the ping fails</text>
+<rect x="32" y="78" width="199" height="63" rx="12" fill="#fff" stroke="#c5d4e4" stroke-width="1.5"/>
+<rect x="295" y="78" width="370" height="63" rx="12" fill="#edf4ff" stroke="#a7bfdc" stroke-width="1.5"/>
+<rect x="729" y="78" width="199" height="63" rx="12" fill="#fff" stroke="#c5d4e4" stroke-width="1.5"/>
+<text x="131" y="106" fill="#a33635" text-anchor="middle" font-size="17" font-weight="700" font-family="ui-monospace, Menlo, monospace">red / eth0</text>
+<text x="131" y="127" fill="#435b72" text-anchor="middle" font-size="14" font-weight="400" font-family="ui-monospace, Menlo, monospace">172.20.1.11</text>
+<text x="480" y="106" fill="#245da8" text-anchor="middle" font-size="18" font-weight="700" font-family="system-ui, Arial, sans-serif">br-ovs · OpenFlow table 0</text>
+<text x="480" y="127" fill="#435b72" text-anchor="middle" font-size="14" font-weight="400" font-family="system-ui, Arial, sans-serif">Traffic enters on veth-red</text>
+<text x="829" y="106" fill="#735414" text-anchor="middle" font-size="17" font-weight="700" font-family="ui-monospace, Menlo, monospace">yellow / eth0</text>
+<text x="829" y="127" fill="#435b72" text-anchor="middle" font-size="14" font-weight="400" font-family="ui-monospace, Menlo, monospace">172.20.1.12</text>
+<text x="32" y="174" fill="#16714a" text-anchor="start" font-size="16" font-weight="700" font-family="system-ui, Arial, sans-serif">ARP exchange</text>
+<rect x="32" y="186" width="199" height="70" rx="12" fill="#fff" stroke="#c5d4e4" stroke-width="1.5"/>
+<rect x="295" y="186" width="370" height="70" rx="12" fill="#e7f6ed" stroke="#a4cdb4" stroke-width="1.5"/>
+<rect x="729" y="186" width="199" height="70" rx="12" fill="#fff" stroke="#c5d4e4" stroke-width="1.5"/>
+<text x="131" y="227" fill="#172c42" text-anchor="middle" font-size="17" font-weight="650" font-family="system-ui, Arial, sans-serif">Who has .12?</text>
+<text x="480" y="215" fill="#172c42" text-anchor="middle" font-size="16" font-weight="400" font-family="system-ui, Arial, sans-serif">Priority 100 does not match ARP</text>
+<text x="480" y="239" fill="#16714a" text-anchor="middle" font-size="17" font-weight="700" font-family="system-ui, Arial, sans-serif">Priority 0 · NORMAL</text>
+<text x="829" y="227" fill="#172c42" text-anchor="middle" font-size="16" font-weight="650" font-family="system-ui, Arial, sans-serif">Receives ARP request</text>
+<path d="M231 221 H291" fill="none" stroke="#637a91" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M665 221 H725" fill="none" stroke="#637a91" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M829 260 V295 H131 V260" fill="none" stroke="#16714a" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="324" y="279" width="312" height="31" rx="3" fill="#f6f9fd" stroke="#f6f9fd" stroke-width="1.5"/>
+<text x="480" y="300" fill="#16714a" text-anchor="middle" font-size="15" font-weight="650" font-family="system-ui, Arial, sans-serif">ARP reply carries yellow’s MAC</text>
+<text x="32" y="346" fill="#a33635" text-anchor="start" font-size="16" font-weight="700" font-family="system-ui, Arial, sans-serif">ICMP echo request</text>
+<rect x="32" y="358" width="199" height="64" rx="12" fill="#fff" stroke="#c5d4e4" stroke-width="1.5"/>
+<rect x="295" y="358" width="370" height="64" rx="12" fill="#fff0ef" stroke="#d58c89" stroke-width="1.5"/>
+<rect x="729" y="358" width="199" height="64" rx="12" fill="#fff" stroke="#c5d4e4" stroke-width="1.5"/>
+<text x="131" y="396" fill="#172c42" text-anchor="middle" font-size="17" font-weight="650" font-family="system-ui, Arial, sans-serif">Ping .12</text>
+<text x="480" y="385" fill="#172c42" text-anchor="middle" font-size="16" font-weight="400" font-family="system-ui, Arial, sans-serif">Priority 100 matches IPv4 ICMP</text>
+<text x="480" y="408" fill="#a33635" text-anchor="middle" font-size="17" font-weight="700" font-family="system-ui, Arial, sans-serif">Priority 100 · DROP</text>
+<text x="829" y="396" fill="#435b72" text-anchor="middle" font-size="16" font-weight="650" font-family="system-ui, Arial, sans-serif">No echo request</text>
+<path d="M231 390 H291" fill="none" stroke="#637a91" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M665 390 H695" fill="none" stroke="#a33635" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 6"/>
+<path d="M695 385 L705 395 M705 385 L695 395" fill="none" stroke="#a33635" stroke-width="2" stroke-linecap="round"/>
+</svg>

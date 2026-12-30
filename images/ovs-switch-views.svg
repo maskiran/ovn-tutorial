@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" role="img" aria-labelledby="title description">
+<title id="title">Three views of br-ovs</title>
+<desc id="description">Compare configured interfaces, OpenFlow rules, and learned MAC addresses.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#435b72"/></marker></defs>
+<rect x="1" y="1" width="958" height="318" rx="18" fill="#f6f9fd" stroke="#c5d4e4" stroke-width="1.5"/>
+<text x="32" y="45" fill="#172c42" text-anchor="start" font-size="25" font-weight="700" font-family="system-ui, Arial, sans-serif">Three views of br-ovs</text>
+<text x="48" y="91" fill="#435b72" text-anchor="start" font-size="13" font-weight="700" font-family="system-ui, Arial, sans-serif">COMMAND</text>
+<text x="358" y="91" fill="#435b72" text-anchor="start" font-size="13" font-weight="700" font-family="system-ui, Arial, sans-serif">WHAT YOU SEE</text>
+<text x="610" y="91" fill="#435b72" text-anchor="start" font-size="13" font-weight="700" font-family="system-ui, Arial, sans-serif">QUESTION IT ANSWERS</text>
+<rect x="32" y="105" width="896" height="53" rx="12" fill="#fff" stroke="#c5d4e4" stroke-width="1.5"/>
+<text x="48" y="138" fill="#172c42" text-anchor="start" font-size="15" font-weight="650" font-family="ui-monospace, Menlo, monospace">ovs-vsctl show</text>
+<text x="358" y="138" fill="#245da8" text-anchor="start" font-size="16" font-weight="700" font-family="system-ui, Arial, sans-serif">OVSDB configuration</text>
+<text x="610" y="138" fill="#172c42" text-anchor="start" font-size="16" font-weight="400" font-family="system-ui, Arial, sans-serif">Which interfaces belong to br-ovs?</text>
+<rect x="32" y="171" width="896" height="53" rx="12" fill="#fff" stroke="#c5d4e4" stroke-width="1.5"/>
+<text x="48" y="204" fill="#172c42" text-anchor="start" font-size="15" font-weight="650" font-family="ui-monospace, Menlo, monospace">ovs-ofctl dump-flows br-ovs</text>
+<text x="358" y="204" fill="#245da8" text-anchor="start" font-size="16" font-weight="700" font-family="system-ui, Arial, sans-serif">OpenFlow rules</text>
+<text x="610" y="204" fill="#172c42" text-anchor="start" font-size="16" font-weight="400" font-family="system-ui, Arial, sans-serif">What actions can br-ovs apply?</text>
+<rect x="32" y="237" width="896" height="53" rx="12" fill="#fff" stroke="#c5d4e4" stroke-width="1.5"/>
+<text x="48" y="270" fill="#172c42" text-anchor="start" font-size="15" font-weight="650" font-family="ui-monospace, Menlo, monospace">ovs-appctl fdb/show br-ovs</text>
+<text x="358" y="270" fill="#245da8" text-anchor="start" font-size="16" font-weight="700" font-family="system-ui, Arial, sans-serif">Learned MAC table</text>
+<text x="610" y="270" fill="#172c42" text-anchor="start" font-size="16" font-weight="400" font-family="system-ui, Arial, sans-serif">Which port leads to each learned MAC?</text>
+</svg>
