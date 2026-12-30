@@ -4,7 +4,7 @@
 
 **Goal** · See all three chassis register in the Southbound database.
 
-![Northbound, northd, and Southbound on ovn-central, connected to the controllers and OVS bridges on all three chassis](../images/ovn-control-plane.svg)
+![Northbound, northd, and Southbound on ovn-central, connected to the controllers and OVS bridges on all three chassis](../images/ovn-chassis-registration.svg)
 
 *Figure 3A. From requested network to forwarding rules.*
 
