@@ -42,7 +42,7 @@ sudo ip -netns yellow addr add 172.20.1.12/24 dev eth0
 
 ### Optional warm-up with a Linux bridge
 
-![The red and yellow veth pairs attached to br-linux](../images/linux-bridge.svg)
+![The red and yellow veth pairs attached to br-linux](../images/linux-veth-layout.svg)
 
 *Figure 2B. The same veth pairs attached to a Linux bridge.*
 
