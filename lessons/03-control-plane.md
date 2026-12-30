@@ -4,22 +4,11 @@
 
 **Goal** · See all three chassis register in the Southbound database.
 
-```text
-Figure 3A. From requested network to forwarding rules
+![Northbound, northd, and Southbound on ovn-central, connected to the controllers and OVS bridges on all three chassis](../images/ovn-control-plane.svg)
 
- Mac -> ovn-nbctl -> [ NB database ] -> ovn-northd -> [ SB database ]
-                      desired topology                logical flows,
-                                                      chassis and bindings
-                                                    ^          |
-                            registration and status |          | read
-                                                    |          v
-                                             ovn-controller on each chassis
-                                                          |
-                                                          v
-                                                 local OVS / br-int
-```
+*Figure 3A. From requested network to forwarding rules.*
 
-Follow Figure 3A from left to right. **Northbound (NB)** holds the network you describe. **ovn-northd** converts those objects into logical flows in **Southbound (SB)**. **ovn-controller** on each chassis reads SB, reports local information back to it, and programs that chassis's OVS. A **chassis** is a host participating in OVN. `br-int` is the local integration bridge where workloads and tunnels meet.
+Start at the top of Figure 3A, then follow Southbound down to the three chassis. **Northbound (NB)** holds the network you describe. **ovn-northd** converts those objects into logical flows in **Southbound (SB)**. **ovn-controller** on each chassis reads SB, reports local information back to it, and programs that chassis's OVS. A **chassis** is a host participating in OVN. `br-int` is the local integration bridge where workloads and tunnels meet.
 
 ### Install central services
 
