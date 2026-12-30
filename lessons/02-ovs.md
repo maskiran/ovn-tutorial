@@ -6,7 +6,7 @@
 
 `red` and `yellow` are names for two temporary Linux network namespaces inside `ovn-h1`. Think of them as two guest VMs on the same host. Each has its own `eth0` and IPv4 address. We use them to test whether a single OVS bridge can carry traffic between two local workloads. The names are just labels.
 
-![Red and yellow connected to br-ovs through their host-side veth interfaces](../images/ovs-veth-endpoints.svg)
+![Red and yellow connected to br-ovs through their host-side veth interfaces](../images/ovs-veth-border-endpoints.svg)
 
 *Figure 2A. Two workloads connected to one OVS bridge on `ovn-h1`.*
 
@@ -74,7 +74,7 @@ The second ping should work. Deleting the Linux bridge frees the two host-side v
 
 ### Connect the ports to OVS
 
-![The two host-side veth interfaces connect to br-ovs](../images/ovs-veth-endpoints.svg)
+![The two host-side veth interfaces connect to br-ovs](../images/ovs-veth-border-endpoints.svg)
 
 *Figure 2A. Attach `veth-red` and `veth-yellow` to `br-ovs` as shown above.*
 
