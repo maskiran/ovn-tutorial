@@ -44,7 +44,7 @@ sudo ip -netns yellow addr add 172.20.1.12/24 dev eth0
 
 ![The red and yellow veth pairs attached to br-linux](../images/linux-bridge.svg)
 
-*Figure 2E. The same veth pairs attached to a Linux bridge.*
+*Figure 2B. The same veth pairs attached to a Linux bridge.*
 
 The Linux bridge can forward frames between the workloads. Try pinging before joining the veth ends, then add the bridge and try again.
 
@@ -103,9 +103,9 @@ sudo ovs-appctl fdb/show br-ovs
 
 ![Three commands for inspecting the same OVS bridge](../images/ovs-switch-views.svg)
 
-*Figure 2B. OVSDB configuration, OpenFlow rules, and the learned MAC table.*
+*Figure 2C. OVSDB configuration, OpenFlow rules, and the learned MAC table.*
 
-Use Figure 2B to distinguish configuration, forwarding rules and learned state. The `NORMAL` action handles ordinary switching in this example. When an ARP request arrives, OVS learns its source MAC on that ingress port and floods the broadcast. The reply lets the switch learn yellow's source MAC. Later traffic to a learned MAC can be sent to just its port. Compare the port numbers from `ovs-ofctl show` with the MAC table. `ip neigh` shows red's own IP-to-MAC cache.
+Use Figure 2C to distinguish configuration, forwarding rules and learned state. The `NORMAL` action handles ordinary switching in this example. When an ARP request arrives, OVS learns its source MAC on that ingress port and floods the broadcast. The reply lets the switch learn yellow's source MAC. Later traffic to a learned MAC can be sent to just its port. Compare the port numbers from `ovs-ofctl show` with the MAC table. `ip neigh` shows red's own IP-to-MAC cache.
 
 **Checkpoint** · The ping succeeds and both endpoints appear in the MAC table shortly afterward. If it fails, check `sudo ip -netns red -br addr` and `sudo ovs-vsctl list Interface veth-red`. The interface should have a positive `ofport` and no error.
 
@@ -113,9 +113,9 @@ Use Figure 2B to distinguish configuration, forwarding rules and learned state. 
 
 ![Red in VLAN 10 and yellow in VLAN 20 on br-ovs](../images/ovs-access-vlans.svg)
 
-*Figure 2C. Two VLANs on the same OVS bridge.*
+*Figure 2D. Two VLANs on the same OVS bridge.*
 
-In Figure 2C, both namespaces still have addresses in `172.20.1.0/24`. OVS puts each port into a different Layer 2 broadcast domain, so red's ARP broadcast cannot reach yellow. The namespace sends ordinary untagged Ethernet frames. The access port assigns the VLAN inside OVS. To carry multiple VLANs between switches, you would use a **trunk**, which can carry frames with 802.1Q VLAN tags.
+In Figure 2D, both namespaces still have addresses in `172.20.1.0/24`. OVS puts each port into a different Layer 2 broadcast domain, so red's ARP broadcast cannot reach yellow. The namespace sends ordinary untagged Ethernet frames. The access port assigns the VLAN inside OVS. To carry multiple VLANs between switches, you would use a **trunk**, which can carry frames with 802.1Q VLAN tags.
 
 Inside **ovn-h1**, try the first ping with separate VLANs, then move yellow onto red's VLAN:
 
@@ -139,9 +139,9 @@ So far, `br-ovs` has been forwarding frames as a learning switch. An **OpenFlow 
 
 ![ARP reaches yellow, and the OpenFlow rule drops red’s ping](../images/ovs-openflow-ping.svg)
 
-*Figure 2D. Why ARP works while the ping fails.*
+*Figure 2E. Why ARP works while the ping fails.*
 
-In Figure 2D, `NORMAL` means ordinary learning-switch behavior. The priority-0 rule matches everything, so it handles ARP. The priority-100 rule matches IPv4 ICMP traffic only when it enters through `veth-red`. Both rules match red's ping request, so the priority-100 rule wins and yellow never receives it.
+In Figure 2E, `NORMAL` means ordinary learning-switch behavior. The priority-0 rule matches everything, so it handles ARP. The priority-100 rule matches IPv4 ICMP traffic only when it enters through `veth-red`. Both rules match red's ping request, so the priority-100 rule wins and yellow never receives it.
 
 Run inside **ovn-h1**, with both VLAN tags cleared if you ran the previous lab. First look up `veth-red`'s OpenFlow port number. The rule uses that number in `in_port`.
 
