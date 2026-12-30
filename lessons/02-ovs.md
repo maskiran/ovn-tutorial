@@ -12,27 +12,19 @@
 
 Each workload uses its own `eth0`. On the host, OVS sees `veth-red` and `veth-yellow` as interfaces attached to bridge ports. Both workload IPs are in the same `/24`, so red and yellow can reach each other without a gateway.
 
-### Set up OVS and the workloads
+### Create the workloads
 
-From the **Mac**, install OVS on all three chassis. Capture tools will also be used later.
+From the **Mac**, open a shell on `ovn-h1`.
 
 ```bash
-for host in ovn-h1 ovn-h2 ovn-h3; do
-    vm "$host" sudo apt-get update &&
-    vm "$host" sudo apt-get install -y openvswitch-switch tcpdump &&
-    vm "$host" sudo systemctl enable --now openvswitch-switch || break
-done
 limactl shell ovn-h1
 ```
 
-Inside **ovn-h1**, run:
-
 Use `ip netns add` and `ip netns del` to create and remove namespaces. To inspect addresses inside `red`, use `sudo ip -netns red addr show` (equivalent to `sudo ip netns exec red ip addr show`). The examples use `ip -netns` for `ip` operations and `ip netns exec` for other programs such as `ping`.
 
-```bash
-sudo ovs-vsctl add-br br-ovs
-sudo ovs-vsctl set-fail-mode br-ovs standalone
+Create both namespaces and their veth pairs inside **ovn-h1**.
 
+```bash
 sudo ip netns add red
 sudo ip link add veth-red type veth peer name eth0 netns red
 sudo ip link set veth-red up
@@ -72,15 +64,31 @@ sudo ip link delete br-linux
 
 The second ping should work. Deleting the Linux bridge frees the two host-side veth interfaces so you can plug them into OVS.
 
+### Install OVS
+
+Run `exit` to return to the **Mac** whether you ran the warm-up or skipped it. From the tutorial directory, install OVS and `tcpdump` on all three workload hosts, then reopen the shell on `ovn-h1`.
+
+```bash
+source ./lab.sh
+for host in ovn-h1 ovn-h2 ovn-h3; do
+    vm "$host" sudo apt-get update &&
+    vm "$host" sudo apt-get install -y openvswitch-switch tcpdump &&
+    vm "$host" sudo systemctl enable --now openvswitch-switch || break
+done
+limactl shell ovn-h1
+```
+
 ### Connect the ports to OVS
 
 ![The two host-side veth interfaces connect to br-ovs](../images/ovs-local-veth-layout.svg)
 
 *Figure 2A. Attach `veth-red` and `veth-yellow` to `br-ovs` as shown above.*
 
-Continue inside **ovn-h1**, whether or not you ran the warm-up.
+Inside **ovn-h1**, create the OVS bridge and attach the two host-side interfaces you created earlier.
 
 ```bash
+sudo ovs-vsctl add-br br-ovs
+sudo ovs-vsctl set-fail-mode br-ovs standalone
 sudo ovs-vsctl add-port br-ovs veth-red
 sudo ovs-vsctl add-port br-ovs veth-yellow
 sudo ip netns exec red ping -c 3 -W 2 172.20.1.12
