@@ -14,7 +14,7 @@ The bottom of the figure is where we plug in the workloads. On `ovn-h1`, Aliceâ€
 
 ### Describe the network in Northbound
 
-From the **Mac**, run:
+Run these commands from the **Mac** with `lab.sh` sourced. The `nb` helper runs `sudo ovn-nbctl` inside `ovn-central`. `ovn-nbctl` reads and changes the Northbound database. For example, `nb ls-add blue` runs `vm ovn-central sudo ovn-nbctl ls-add blue` and creates the logical switch `blue`.
 
 ```bash
 nb ls-add blue
