@@ -11,8 +11,8 @@
 <text x="816" y="159" fill="#735414" text-anchor="middle" font-size="17" font-weight="700" font-family="system-ui, Arial, sans-serif">yellow namespace</text>
 <text x="144" y="184" fill="#172c42" text-anchor="middle" font-size="15" font-weight="400" font-family="ui-monospace, Menlo, monospace">172.20.1.11/24</text>
 <text x="816" y="184" fill="#172c42" text-anchor="middle" font-size="15" font-weight="400" font-family="ui-monospace, Menlo, monospace">172.20.1.12/24</text>
-<text x="223" y="218" fill="#172c42" text-anchor="end" font-size="14" font-weight="650" font-family="ui-monospace, Menlo, monospace">eth0</text>
-<text x="737" y="218" fill="#172c42" text-anchor="start" font-size="14" font-weight="650" font-family="ui-monospace, Menlo, monospace">eth0</text>
+<text x="223" y="201" fill="#172c42" text-anchor="end" font-size="14" font-weight="650" font-family="ui-monospace, Menlo, monospace">eth0</text>
+<text x="737" y="201" fill="#172c42" text-anchor="start" font-size="14" font-weight="650" font-family="ui-monospace, Menlo, monospace">eth0</text>
 <rect x="395" y="173" width="170" height="78" rx="12" fill="#e4f5eb" stroke="#6eab88" stroke-width="1.5"/>
 <text x="480" y="204" fill="#16714a" text-anchor="middle" font-size="21" font-weight="700" font-family="ui-monospace, Menlo, monospace">br-ovs</text>
 <text x="480" y="228" fill="#435b72" text-anchor="middle" font-size="15" font-weight="400" font-family="system-ui, Arial, sans-serif">OVS bridge</text>
