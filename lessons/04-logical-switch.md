@@ -4,21 +4,9 @@
 
 **Goal** · Put Alice and Bob on a shared logical Ethernet segment and watch a ping cross the underlay.
 
-```text
-Figure 4A. One logical switch, two physical locations
+![Alice and Bob share the blue logical switch while their workloads run on separate Lima hosts joined by a Geneve tunnel](../images/ovn-logical-switch.svg)
 
- Logical view:       alice-lsp ----- blue ----- bob-lsp
-                     10.10.1.11                 10.10.1.12
-
- Implementation:       ovn-h1                     ovn-h2
-                  alice/eth0                     bob/eth0
-                      ||                             ||
-                    veth-alice                        veth-bob
-                      |                              |
-                    br-int ===== Geneve tunnel ==== br-int
-                      |       over Lima user-v2      |
-                    h1 IP                          h2 IP
-```
+*Figure 4A. One logical switch, two physical locations.*
 
 In Figure 4A, **blue** is a logical Layer 2 switch. Each logical switch port (LSP) describes a place where a workload can connect. A chassis binds a logical port when its controller sees a local OVS interface with an `iface-id` equal to that port's name.
 

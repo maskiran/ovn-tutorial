@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="552" viewBox="0 0 960 552" role="img" aria-labelledby="title description">
+<title id="title">One logical switch across two hosts</title>
+<desc id="description">Alice and Bob are on logical switch blue. On h1, Alice’s eth0 connects through veth-alice to br-int. On h2, Bob’s eth0 connects through veth-bob to br-int. The two bridges exchange workload traffic over Geneve on the Lima user-v2 underlay.</desc>
+<rect x="1" y="1" width="958" height="550" rx="12" fill="#f6f9fd" stroke="#c5d4e4" stroke-width="1.5"/>
+<text x="32" y="45" fill="#172c42" font-family="system-ui, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">One logical switch across two hosts</text>
+<rect x="32" y="72" width="896" height="133" rx="12" fill="#fff" stroke="#aabed3" stroke-width="1.5"/>
+<text x="52" y="100" fill="#435b72" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Logical view</text>
+<path d="M308 154 H384 M576 154 H652" fill="none" stroke="#245da8" stroke-width="2"/>
+<rect x="70" y="120" width="238" height="68" rx="12" fill="#edf4ff" stroke="#a7bfdc" stroke-width="1.5"/>
+<text x="189" y="146" fill="#245da8" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">alice-lsp</text>
+<text x="189" y="170" fill="#435b72" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="400" text-anchor="middle">10.10.1.11</text>
+<rect x="384" y="120" width="192" height="68" rx="12" fill="#edf4ff" stroke="#a7bfdc" stroke-width="1.5"/>
+<text x="480" y="146" fill="#245da8" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="700" text-anchor="middle">blue</text>
+<text x="480" y="170" fill="#435b72" font-family="system-ui, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle">Logical switch</text>
+<rect x="652" y="120" width="238" height="68" rx="12" fill="#edf4ff" stroke="#a7bfdc" stroke-width="1.5"/>
+<text x="771" y="146" fill="#245da8" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle">bob-lsp</text>
+<text x="771" y="170" fill="#435b72" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="400" text-anchor="middle">10.10.1.12</text>
+<text x="32" y="239" fill="#435b72" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">On the Lima hosts</text>
+<rect x="32" y="252" width="310" height="271" rx="12" fill="#fff" stroke="#aabed3" stroke-width="1.5"/>
+<rect x="618" y="252" width="310" height="271" rx="12" fill="#fff" stroke="#aabed3" stroke-width="1.5"/>
+<path d="M304 461 H656" fill="none" stroke="#627f9f" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="51" y="280" fill="#435b72" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">ovn-h1</text>
+<rect x="70" y="295" width="234" height="60" rx="12" fill="#edf4ff" stroke="#a7bfdc" stroke-width="1.5"/>
+<text x="187" y="323" fill="#245da8" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Alice namespace</text>
+<text x="174" y="346" fill="#172c42" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="650" text-anchor="end">eth0</text>
+<rect x="70" y="432" width="234" height="58" rx="12" fill="#e4f5eb" stroke="#8dbb9e" stroke-width="1.5"/>
+<text x="187" y="461" fill="#176341" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="700" text-anchor="middle">br-int</text>
+<text x="187" y="481" fill="#435b72" font-family="system-ui, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Local OVS</text>
+<path d="M187 355 V432" fill="none" stroke="#245da8" stroke-width="3"/>
+<circle cx="187" cy="355" r="4.5" fill="#245da8"/>
+<circle cx="187" cy="432" r="4.5" fill="#245da8"/>
+<text x="200" y="389" fill="#245da8" font-family="system-ui, Arial, sans-serif" font-size="14" font-weight="500" text-anchor="start">veth pair</text>
+<text x="174" y="423" fill="#172c42" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" text-anchor="end">veth-alice</text>
+<text x="187" y="511" fill="#435b72" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="400" text-anchor="middle">OVS iface-id = alice-lsp</text>
+<text x="637" y="280" fill="#435b72" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">ovn-h2</text>
+<rect x="656" y="295" width="234" height="60" rx="12" fill="#edf4ff" stroke="#a7bfdc" stroke-width="1.5"/>
+<text x="773" y="323" fill="#245da8" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Bob namespace</text>
+<text x="760" y="346" fill="#172c42" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="650" text-anchor="end">eth0</text>
+<rect x="656" y="432" width="234" height="58" rx="12" fill="#e4f5eb" stroke="#8dbb9e" stroke-width="1.5"/>
+<text x="773" y="461" fill="#176341" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="700" text-anchor="middle">br-int</text>
+<text x="773" y="481" fill="#435b72" font-family="system-ui, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Local OVS</text>
+<path d="M773 355 V432" fill="none" stroke="#245da8" stroke-width="3"/>
+<circle cx="773" cy="355" r="4.5" fill="#245da8"/>
+<circle cx="773" cy="432" r="4.5" fill="#245da8"/>
+<text x="786" y="389" fill="#245da8" font-family="system-ui, Arial, sans-serif" font-size="14" font-weight="500" text-anchor="start">veth pair</text>
+<text x="760" y="423" fill="#172c42" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" text-anchor="end">veth-bob</text>
+<text x="773" y="511" fill="#435b72" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="400" text-anchor="middle">OVS iface-id = bob-lsp</text>
+<text x="480" y="442" fill="#245da8" font-family="system-ui, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Geneve tunnel</text>
+<text x="480" y="485" fill="#435b72" font-family="system-ui, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle">Lima user-v2 underlay</text>
+</svg>
