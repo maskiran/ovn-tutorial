@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" aria-labelledby="title description">
+<title id="title">Control plane and packet forwarding</title>
+<desc id="description">The central services and chassis controllers are needed to install new rules and bindings. Existing workload packets follow installed OVS rules directly from one chassis to the other across Geneve.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#546b83"/></marker></defs>
+<rect x="1" y="1" width="958" height="362" rx="18" fill="#f6f9fd" stroke="#c5d4e4" stroke-width="1.5"/>
+<text x="32" y="45" fill="#172c42" font-family="system-ui, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Control plane and packet forwarding</text>
+<rect x="32" y="69" width="896" height="126" rx="12" fill="#fff" stroke="#aabed3" stroke-width="1.5"/>
+<text x="51" y="98" fill="#654298" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Configuration path</text>
+<path d="M279 149 H365" fill="none" stroke="#546b83" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M594 149 H681" fill="none" stroke="#546b83" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="51" y="118" width="228" height="62" rx="12" fill="#f1e9ff" stroke="#bda5e0" stroke-width="1.5"/>
+<text x="165.0" y="146" fill="#654298" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">ovn-central</text>
+<text x="165.0" y="167" fill="#435b72" font-family="system-ui, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">NB, northd, and SB</text>
+<rect x="365" y="118" width="229" height="62" rx="12" fill="#edf4ff" stroke="#a7bfdc" stroke-width="1.5"/>
+<text x="479.5" y="146" fill="#245da8" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">ovn-controller</text>
+<text x="479.5" y="167" fill="#435b72" font-family="system-ui, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">On each chassis</text>
+<rect x="681" y="118" width="228" height="62" rx="12" fill="#fff" stroke="#aabed3" stroke-width="1.5"/>
+<text x="795.0" y="155.0" fill="#172c42" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">New rules and bindings</text>
+<rect x="32" y="211" width="896" height="125" rx="12" fill="#fff" stroke="#aabed3" stroke-width="1.5"/>
+<text x="51" y="239" fill="#176341" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Packet path using installed rules</text>
+<path d="M186 286 H225" fill="none" stroke="#546b83" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M351 286 H391" fill="none" stroke="#546b83" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M568 286 H608" fill="none" stroke="#546b83" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M734 286 H773" fill="none" stroke="#546b83" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="51" y="258" width="135" height="55" rx="12" fill="#fff" stroke="#aabed3" stroke-width="1.5"/>
+<text x="118.5" y="291.5" fill="#172c42" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Workload</text>
+<rect x="225" y="258" width="126" height="55" rx="12" fill="#e4f5eb" stroke="#8dbb9e" stroke-width="1.5"/>
+<text x="288.0" y="291.5" fill="#176341" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Local OVS</text>
+<rect x="391" y="258" width="177" height="55" rx="12" fill="#edf4ff" stroke="#a7bfdc" stroke-width="1.5"/>
+<text x="479.5" y="291.5" fill="#245da8" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Geneve tunnel</text>
+<rect x="608" y="258" width="126" height="55" rx="12" fill="#e4f5eb" stroke="#8dbb9e" stroke-width="1.5"/>
+<text x="671.0" y="291.5" fill="#176341" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Peer OVS</text>
+<rect x="773" y="258" width="136" height="55" rx="12" fill="#fff" stroke="#aabed3" stroke-width="1.5"/>
+<text x="841.0" y="291.5" fill="#172c42" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Workload</text>
+</svg>

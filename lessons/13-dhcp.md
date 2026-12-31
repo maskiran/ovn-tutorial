@@ -6,21 +6,9 @@
 
 **Goal** · Start each workload with no IPv4 address, then have it obtain its IP address and default gateway from OVN.
 
-```text
-Figure 13A. A DHCP exchange inside each logical switch
+![DHCP Discover, Offer, Request, and ACK between a workload and OVN, with the resulting lab addresses and gateways](../images/ovn-dhcp-exchange.svg)
 
- Workload eth0                  OVN DHCP on its local chassis
-      |                                       |
-      | --- Discover: who can give me an IP?  |
-      | <-- Offer: here is your IP and route  |
-      | --- Request: I want this address      |
-      | <-- ACK: the lease is yours           |
-      v
- Client applies the address and default route
-
- blue: Alice 10.10.1.11/24, Bob 10.10.1.12/24 → gateway 10.10.1.1
- green: Carol 10.10.2.13/24                   → gateway 10.10.2.1
-```
+*Figure 13A. A DHCP exchange inside each logical switch.*
 
 In the earlier lessons, we set the IPv4 addresses inside the namespaces ourselves. In Figure 13A, each workload gets its settings from OVN when it asks. OVN offers the address already declared on that workload’s logical port, so Alice, Bob, and Carol keep the same IPs. We share one set of DHCP options per subnet for the gateway, mask, and lease time.
 

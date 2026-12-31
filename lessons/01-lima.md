@@ -4,7 +4,9 @@
 
 **Goal** · Start four Ubuntu VMs and verify connectivity between them.
 
-![Four Lima VMs connected to user-v2. ovn-central runs the OVN control plane, and ovn-h1 through ovn-h3 run OVS and workloads.](../images/lab-topology.svg)
+![Four Lima VMs connected to the user-v2 network](../images/lab-topology.svg)
+
+*Figure 1A. Four Lima VMs on the shared underlay.*
 
 (In a real deployment, the Lima compute VMs represent physical host machines, and each network namespace represents a guest VM running on one of those hosts.)
 

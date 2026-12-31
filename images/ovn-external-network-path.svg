@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="356" viewBox="0 0 960 356" role="img" aria-labelledby="title description">
+<title id="title">How an OVN workload reaches an external network</title>
+<desc id="description">The workload reaches the overlay switch, logical router, and external logical switch. Its localnet port connects to an OVS provider bridge through a chassis bridge mapping. An uplink connects the provider bridge to the external network.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#546b83"/></marker></defs>
+<rect x="1" y="1" width="958" height="354" rx="18" fill="#f6f9fd" stroke="#c5d4e4" stroke-width="1.5"/>
+<text x="32" y="45" fill="#172c42" font-family="system-ui, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">How an OVN workload reaches an external network</text>
+<text x="32" y="84" fill="#435b72" font-family="system-ui, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Logical network</text>
+<path d="M206 137 H246" fill="none" stroke="#546b83" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M447 137 H487" fill="none" stroke="#546b83" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M687 137 H727" fill="none" stroke="#546b83" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="32" y="105" width="174" height="64" rx="12" fill="#fff" stroke="#aabed3" stroke-width="1.5"/>
+<text x="119.0" y="143.0" fill="#172c42" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Workload</text>
+<rect x="246" y="105" width="201" height="64" rx="12" fill="#edf4ff" stroke="#a7bfdc" stroke-width="1.5"/>
+<text x="346.5" y="143.0" fill="#245da8" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Overlay switch</text>
+<rect x="487" y="105" width="200" height="64" rx="12" fill="#f1e9ff" stroke="#bda5e0" stroke-width="1.5"/>
+<text x="587.0" y="133" fill="#654298" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Logical router</text>
+<text x="587.0" y="154" fill="#435b72" font-family="system-ui, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">SNAT or DNAT if configured</text>
+<rect x="727" y="105" width="201" height="64" rx="12" fill="#edf4ff" stroke="#a7bfdc" stroke-width="1.5"/>
+<text x="827.5" y="133" fill="#245da8" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">External switch</text>
+<text x="827.5" y="154" fill="#435b72" font-family="system-ui, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Logical switch</text>
+<text x="32" y="222" fill="#435b72" font-family="system-ui, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Provider network</text>
+<path d="M827.5 169 V209 H756 V245" fill="none" stroke="#546b83" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="739" y="202" fill="#245da8" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" text-anchor="end">localnet port</text>
+<text x="739" y="224" fill="#435b72" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="500" text-anchor="end">ovn-bridge-mappings</text>
+<path d="M591 278 H477" fill="none" stroke="#546b83" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="534" y="262" fill="#435b72" font-family="system-ui, Arial, sans-serif" font-size="14" font-weight="650" text-anchor="middle">uplink</text>
+<rect x="591" y="245" width="330" height="65" rx="12" fill="#e4f5eb" stroke="#8dbb9e" stroke-width="1.5"/>
+<text x="756.0" y="273" fill="#176341" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">OVS provider bridge</text>
+<text x="756.0" y="294" fill="#435b72" font-family="system-ui, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">On the gateway chassis</text>
+<rect x="245" y="245" width="232" height="65" rx="12" fill="#fff" stroke="#aabed3" stroke-width="1.5"/>
+<text x="361.0" y="283.5" fill="#172c42" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">External network</text>
+</svg>

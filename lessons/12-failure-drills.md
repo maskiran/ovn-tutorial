@@ -4,7 +4,9 @@
 
 **Prerequisite** · Complete [lesson 7](07-troubleshooting.md). For the fourth capstone path, keep the [provider extension](11-provider-nat.md) active. Use the Mac terminal with `lab.sh` sourced.
 
-![Figure 12A. Walk through the workload, underlay, binding, logical pipeline and local datapath](../images/troubleshooting.svg)
+![Troubleshooting checks at each layer from the guest to the datapath](../images/troubleshooting.svg)
+
+*Figure 12A. Troubleshooting from the workload to the datapath.*
 
 **Goal** · Predict a failure, find evidence at the right layer in Figure 12A, and restore the working configuration.
 

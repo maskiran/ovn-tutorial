@@ -6,17 +6,9 @@
 
 ### Where an external network fits
 
-```text
-Figure 8A. Conceptual path to an external network
+![A workload reaches an external network through an OVN router, a localnet port, and an OVS provider bridge](../images/ovn-external-network-path.svg)
 
- workload -> overlay switch -> logical router -> external logical switch
-                                                        |
-                                                    localnet port
-                                                        |
-                                              mapped OVS provider bridge
-                                                        |
-                                                  external network
-```
+*Figure 8A. Conceptual path to an external network.*
 
 The connections in Figure 8A extend the router from [Figure 5A](05-routing.md#5-route-between-logical-switches). A logical **localnet** port links a logical switch to an external Layer 2 network. A chassis maps the localnet's network name to an OVS provider bridge using `ovn-bridge-mappings`. An uplink on that bridge provides access to the external network.
 
@@ -24,12 +16,9 @@ A **gateway chassis** can host the external-facing side of a distributed router.
 
 ### What fails when central goes down
 
-```text
-Figure 8B. Two separate dependencies
+![Central services and controllers install rules, while workload traffic uses existing rules on the two chassis](../images/ovn-control-vs-forwarding.svg)
 
- Configuration:  NB + SB + northd -> controllers -> new rules and bindings
- Forwarding:     workload -> local OVS -> tunnel -> peer OVS -> workload
-```
+*Figure 8B. Configuration and forwarding use different paths.*
 
 In Figure 8B, the chassis forward directly using installed rules. An interruption of central services can leave existing traffic working while updates and new bindings stall. A production design typically uses clustered databases, protected control connections, and gateway redundancy where external connectivity needs it.
 

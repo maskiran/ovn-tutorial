@@ -4,7 +4,9 @@
 
 **Prerequisite** · Complete [lesson 2](02-ovs.md). You can also run this after the OVN lessons. Use the Mac terminal and source `lab.sh`.
 
-![Figure 9A. Manual OVS tunnel tree with h1 as the hub](../images/manual-overlay.svg)
+![Three hosts connected by two manually configured tunnels](../images/manual-overlay.svg)
+
+*Figure 9A. Manual OVS tunnel tree with h1 as the hub.*
 
 **Goal** · Connect three namespaces to the same Ethernet segment using only manually configured OVS tunnels. Figure 9A shows two links, with h1 relaying traffic between h2 and h3. A third link would close a Layer 2 loop under ordinary learning-switch forwarding.
 

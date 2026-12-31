@@ -4,7 +4,9 @@
 
 **Prerequisite** · Complete [lesson 6](06-policy.md) and verify Alice can reach Carol. Run the commands from the Mac with `lab.sh` sourced.
 
-![Figure 10A. Alice's port identity is checked on blue and Carol's traffic is filtered on green](../images/stateful-policy.svg)
+![Alice’s port identity is checked on blue and Carol’s traffic is filtered on green](../images/stateful-policy.svg)
+
+*Figure 10A. Port security and a stateful ACL.*
 
 **Goal** · Permit one tested application and see how policy differs from a workload's identity check. In Figure 10A, a `to-lport` ACL acts as traffic leaves green toward a workload. The `allow-related` action uses connection tracking so replies belonging to the permitted connection can pass. Port security separately enforces Alice's declared MAC and IP.
 

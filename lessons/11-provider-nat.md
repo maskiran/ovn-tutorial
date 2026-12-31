@@ -4,7 +4,9 @@
 
 **Prerequisite** · Complete [lesson 5](05-routing.md). If you ran lesson 10, remove its ACLs first. Run from the Mac with `lab.sh` sourced.
 
-![Figure 11A. r1 reaches an external namespace through a provider bridge on h3](../images/provider-nat.svg)
+![r1 reaches an external namespace through a provider bridge on h3](../images/provider-nat.svg)
+
+*Figure 11A. An isolated provider network and NAT on h3.*
 
 **Goal** · Send traffic between the overlay and a simulated external network, then observe the address changes in each direction.
 
