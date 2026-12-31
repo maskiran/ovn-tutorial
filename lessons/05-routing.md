@@ -4,20 +4,9 @@
 
 **Goal** · Add Carol on the third host and make a logical router forward across the two overlay subnets.
 
-```text
-Figure 5A. Two networks joined by a logical router
+![Alice and Bob on blue, Carol on green, and router r1 connecting both subnets through their gateway ports](../images/ovn-logical-routing.svg)
 
- Alice .11 ---+                                    +--- Carol .13
-              |                                    |
- Bob .12 -----+--- blue -- blue-to-r1  green-to-r1 -- green
-                           |               |
-                          lr-blue       lr-green
-                       10.10.1.1/24   10.10.2.1/24
-                           +------ r1 -----+
-
- Alice on h1, Bob on h2, Carol on h3
- blue is 10.10.1.0/24 and green is 10.10.2.0/24
-```
+*Figure 5A. Two networks joined by a logical router.*
 
 Figure 5A shows two links to `r1`. Each has a switch-facing logical port of type `router` and a router-facing port with a gateway MAC and IP. OVN programs the router behavior on the chassis so east-west traffic can be routed without a hop through `ovn-central`.
 

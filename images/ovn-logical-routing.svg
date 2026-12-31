@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="376" viewBox="0 0 960 376" role="img" aria-labelledby="title description">
+<title id="title">Routing between blue and green</title>
+<desc id="description">Alice on h1 and Bob on h2 attach to blue, subnet 10.10.1.0/24. Blue connects through blue-to-r1 to router port lr-blue, gateway 10.10.1.1. Router r1 connects through lr-green, gateway 10.10.2.1, and green-to-r1 to green, subnet 10.10.2.0/24. Carol on h3 attaches to green.</desc>
+<rect x="1" y="1" width="958" height="374" rx="18" fill="#f6f9fd" stroke="#c5d4e4" stroke-width="1.5"/>
+<g font-family="system-ui, Arial, sans-serif" fill="#172c42">
+  <text x="32" y="45" font-size="25" font-weight="700">Routing between blue and green</text>
+
+  <g fill="none" stroke="#637a91" stroke-width="2" stroke-linejoin="round">
+    <path d="M264 157 H390 M570 157 H696"/>
+    <path d="M148 203 V249 H93 V269 M148 249 H217 V269"/>
+    <path d="M812 203 V269"/>
+  </g>
+
+  <rect x="32" y="110" width="232" height="93" rx="12" fill="#edf4ff" stroke="#a7bfdc" stroke-width="1.5"/>
+  <rect x="390" y="110" width="180" height="93" rx="12" fill="#f1e9ff" stroke="#bda5e0" stroke-width="1.5"/>
+  <rect x="696" y="110" width="232" height="93" rx="12" fill="#e4f5eb" stroke="#8dbb9e" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <text x="148" y="145" font-size="21" font-weight="700" fill="#245da8">blue</text>
+    <text x="148" y="169" font-size="15" fill="#435b72">Logical switch</text>
+    <text x="148" y="188" font-size="14" font-family="ui-monospace, Menlo, monospace">10.10.1.0/24</text>
+    <text x="480" y="153" font-size="21" font-weight="700" fill="#654298">r1</text>
+    <text x="480" y="178" font-size="15" fill="#435b72">Logical router</text>
+    <text x="812" y="145" font-size="21" font-weight="700" fill="#176341">green</text>
+    <text x="812" y="169" font-size="15" fill="#435b72">Logical switch</text>
+    <text x="812" y="188" font-size="14" font-family="ui-monospace, Menlo, monospace">10.10.2.0/24</text>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="650">
+    <circle cx="264" cy="157" r="4.5" fill="#245da8"/>
+    <circle cx="390" cy="157" r="4.5" fill="#654298"/>
+    <circle cx="570" cy="157" r="4.5" fill="#654298"/>
+    <circle cx="696" cy="157" r="4.5" fill="#176341"/>
+    <text x="273" y="145" fill="#245da8">blue-to-r1</text>
+    <text x="381" y="179" fill="#654298" text-anchor="end">lr-blue</text>
+    <text x="381" y="199" text-anchor="end">10.10.1.1/24</text>
+    <text x="579" y="179" fill="#654298">lr-green</text>
+    <text x="579" y="199">10.10.2.1/24</text>
+    <text x="687" y="145" fill="#176341" text-anchor="end">green-to-r1</text>
+  </g>
+  <g text-anchor="middle">
+    <rect x="32" y="269" width="122" height="61" rx="10" fill="#fff" stroke="#a7bfdc" stroke-width="1.5"/>
+    <rect x="156" y="269" width="122" height="61" rx="10" fill="#fff" stroke="#a7bfdc" stroke-width="1.5"/>
+    <rect x="751" y="269" width="122" height="61" rx="10" fill="#fff" stroke="#8dbb9e" stroke-width="1.5"/>
+    <text x="93" y="294" font-size="15" font-weight="700">Alice · h1</text>
+    <text x="217" y="294" font-size="15" font-weight="700">Bob · h2</text>
+    <text x="812" y="294" font-size="15" font-weight="700">Carol · h3</text>
+    <text x="93" y="315" font-size="12" font-family="ui-monospace, Menlo, monospace">10.10.1.11/24</text>
+    <text x="217" y="315" font-size="12" font-family="ui-monospace, Menlo, monospace">10.10.1.12/24</text>
+    <text x="812" y="315" font-size="12" font-family="ui-monospace, Menlo, monospace">10.10.2.13/24</text>
+  </g>
+</g>
+</svg>
