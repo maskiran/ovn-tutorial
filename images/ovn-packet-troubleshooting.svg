@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="438" viewBox="0 0 960 438" role="img" aria-labelledby="title description">
+<title id="title">Follow the packet and the configuration</title>
+<desc id="description">A live packet travels from Alice on h1 through veth-alice and br-int, across a Geneve tunnel, then through br-int and veth-carol to Carol on h3. Inspect IP and routes, local port identifiers and Southbound bindings, and live captures. Separately, ovn-northd translates Northbound objects into Southbound logical flows, and ovn-controller programs local OpenFlow rules. ovn-trace simulates the logical decision.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#546b83"/></marker></defs>
+<rect x="1" y="1" width="958" height="436" rx="18" fill="#f6f9fd" stroke="#c5d4e4" stroke-width="1.5"/>
+<g font-family="system-ui, Arial, sans-serif" fill="#172c42">
+  <text x="32" y="45" font-size="25" font-weight="700">Follow the packet and the configuration</text>
+
+  <rect x="32" y="71" width="896" height="168" rx="12" fill="#fff" stroke="#aabed3" stroke-width="1.5"/>
+  <text x="51" y="101" font-size="17" font-weight="700">Live packet path</text>
+
+  <g fill="#edf4ff" stroke="#a7bfdc" stroke-width="1.5">
+    <rect x="51" y="119" width="142" height="96" rx="10"/>
+    <rect x="229" y="119" width="142" height="96" rx="10"/>
+    <rect x="407" y="119" width="146" height="96" rx="10"/>
+    <rect x="589" y="119" width="142" height="96" rx="10"/>
+    <rect x="767" y="119" width="142" height="96" rx="10"/>
+  </g>
+  <g fill="none" stroke="#546b83" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M193 151 H229"/>
+    <path d="M371 151 H407"/>
+    <path d="M553 151 H589"/>
+    <path d="M731 151 H767"/>
+  </g>
+  <g text-anchor="middle" font-size="16" font-weight="700" fill="#245da8">
+    <text x="122" y="146">Alice · h1</text>
+    <text x="300" y="146">h1 · br-int</text>
+    <text x="480" y="146">Geneve tunnel</text>
+    <text x="660" y="146">h3 · br-int</text>
+    <text x="838" y="146">Carol · h3</text>
+  </g>
+  <g text-anchor="middle" fill="#435b72" font-size="13">
+    <text x="122" y="171">eth0</text>
+    <text x="122" y="195">Check IP and route</text>
+    <text x="300" y="171">veth-alice</text>
+    <text x="300" y="195">iface-id + binding</text>
+    <text x="480" y="171">Lima underlay</text>
+    <text x="480" y="195">Capture UDP/6081</text>
+    <text x="660" y="171">veth-carol</text>
+    <text x="660" y="195">Capture inner frame</text>
+    <text x="838" y="171">eth0</text>
+    <text x="838" y="195">Check echo reply</text>
+  </g>
+
+  <rect x="32" y="254" width="896" height="157" rx="12" fill="#fff" stroke="#aabed3" stroke-width="1.5"/>
+  <text x="51" y="284" font-size="17" font-weight="700">Configuration and trace views</text>
+  <rect x="51" y="298" width="228" height="89" rx="10" fill="#f1e9ff" stroke="#bda5e0" stroke-width="1.5"/>
+  <rect x="366" y="298" width="228" height="89" rx="10" fill="#f1e9ff" stroke="#bda5e0" stroke-width="1.5"/>
+  <rect x="681" y="298" width="228" height="89" rx="10" fill="#e4f5eb" stroke="#8dbb9e" stroke-width="1.5"/>
+  <g fill="none" stroke="#546b83" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M279 340 H366"/>
+    <path d="M594 340 H681"/>
+  </g>
+  <g text-anchor="middle" font-size="16" font-weight="700">
+    <text x="165" y="325" fill="#654298">Northbound objects</text>
+    <text x="480" y="325" font-size="14" fill="#654298">Southbound flows and bindings</text>
+    <text x="795" y="325" fill="#176341">Local OVS OpenFlow rules</text>
+  </g>
+  <g text-anchor="middle" font-size="13" fill="#435b72">
+    <text x="322.5" y="330">northd</text>
+    <text x="637.5" y="330">controller</text>
+    <text x="165" y="354" font-family="ui-monospace, Menlo, monospace">nb show</text>
+    <text x="480" y="354" font-family="ui-monospace, Menlo, monospace">sb lflow-list</text>
+    <text x="480" y="374">ovn-trace simulates this layer</text>
+    <text x="795" y="354" font-family="ui-monospace, Menlo, monospace">ovs-ofctl dump-flows</text>
+  </g>
+</g>
+</svg>

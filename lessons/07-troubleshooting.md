@@ -4,19 +4,9 @@
 
 **Goal** · Find the layer where a packet gets stuck and repair a deliberately broken port binding.
 
-```text
-Figure 7A. Follow the packet and the configuration
+![The live packet path from Alice to Carol above the Northbound, Southbound, and local OpenFlow views used to debug it](../images/ovn-packet-troubleshooting.svg)
 
- packet:  Alice -> veth-alice -> br-int -> Geneve -> br-int -> veth-carol -> Carol
-             ^         ^                                      ^
-             |         |                                      |
- checks:   IP/route   iface-id + binding   underlay UDP       ping/capture
-
- config:  NB objects -> SB logical flows and bindings -> OVS OpenFlow rules
-                          ^
-                          |
-                      ovn-trace
-```
+*Figure 7A. Follow the packet and the configuration.*
 
 ### Simulate the logical decision
 
