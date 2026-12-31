@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="354" viewBox="0 0 960 354" role="img" aria-labelledby="title description">
+<title id="title">Alice’s ping inside a Geneve packet</title>
+<desc id="description">From left to right, the tunnel packet contains outer IP from the h1 VM to the h2 VM, UDP destination port 6081, a Geneve header, and the original Ethernet frame carrying Alice’s IPv4 ICMP echo request to Bob. The capture on veth-alice sees only the original frame.</desc>
+<rect x="1" y="1" width="958" height="352" rx="18" fill="#f6f9fd" stroke="#c5d4e4" stroke-width="1.5"/>
+<g font-family="system-ui, Arial, sans-serif" fill="#172c42">
+  <text x="32" y="45" font-size="25" font-weight="700">Alice’s ping inside a Geneve packet</text>
+  <text x="36" y="77" fill="#435b72" font-size="16">Echo request from ovn-h1 to ovn-h2 over Lima user-v2</text>
+
+  <rect x="32" y="102" width="416" height="164" rx="12" fill="#edf4ff" stroke="#a7bfdc" stroke-width="1.5"/>
+  <rect x="464" y="102" width="464" height="164" rx="12" fill="#e4f5eb" stroke="#8dbb9e" stroke-width="1.5"/>
+  <text x="48" y="131" font-size="17" font-weight="700" fill="#245da8">Tunnel headers</text>
+  <text x="480" y="131" font-size="17" font-weight="700" fill="#176341">Original workload frame</text>
+
+  <path d="M48 157 H912 V244 H48 Z" fill="#fff" stroke="#aabed3" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M208 157 V244 M327 157 V244 M456 157 V244 M570 157 V244 M778 157 V244" stroke="#aabed3" stroke-width="1.5"/>
+  <g text-anchor="middle" font-size="17" font-weight="700">
+    <text x="128" y="190">Outer IP</text>
+    <text x="267.5" y="190">UDP</text>
+    <text x="391.5" y="190">Geneve</text>
+    <text x="513" y="190">Ethernet</text>
+    <text x="674" y="190">Inner IPv4</text>
+    <text x="845" y="190">ICMP</text>
+  </g>
+  <g text-anchor="middle" fill="#435b72" font-size="14">
+    <text x="128" y="215">h1 VM IP → h2 VM IP</text>
+    <text x="267.5" y="215">dst port 6081</text>
+    <text x="391.5" y="215">Tunnel metadata</text>
+    <text x="513" y="215">Workload MACs</text>
+    <text x="674" y="215" font-family="ui-monospace, Menlo, monospace" font-size="13">10.10.1.11 → 10.10.1.12</text>
+    <text x="845" y="215">Echo request</text>
+  </g>
+
+  <text x="36" y="303" font-size="16" font-weight="700">What you capture</text>
+  <text x="36" y="329" fill="#435b72" font-size="15">On the underlay, you see the whole packet. On veth-alice, you see the original frame before encapsulation.</text>
+</g>
+</svg>

@@ -57,10 +57,9 @@ In SB, the chassis field should be populated for both workloads. Wait a few seco
 
 ### Observe the two packets on the wire
 
-```text
-Figure 4B. The h1-to-h2 Geneve wire view
-[ outer IP: h1 -> h2 ][ UDP dst 6081 ][ Geneve ][ inner Ethernet + IP + ICMP ]
-```
+![Geneve tunnel headers followed by the original Ethernet frame carrying Alice’s ping to Bob](../images/ovn-geneve-wire.svg)
+
+*Figure 4B. The h1-to-h2 Geneve wire view.*
 
 In a second **Mac** terminal, source the helpers and start a capture. While it runs, repeat the Alice ping in the first terminal.
 
