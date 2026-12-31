@@ -17,7 +17,7 @@ The bottom of the figure is where we plug in the workloads. On `ovn-h1`, Aliceâ€
 From the **Mac**, run:
 
 ```bash
-# nb runs ovn-nbctl on ovn-central to work with the Northbound database.
+# nb is shorthand for: vm ovn-central sudo ovn-nbctl
 nb ls-add blue
 nb lsp-add blue alice-lsp
 nb lsp-set-addresses alice-lsp "02:00:00:00:01:11 10.10.1.11"
