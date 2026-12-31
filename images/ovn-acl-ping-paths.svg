@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="350" viewBox="0 0 960 350" role="img" aria-labelledby="title description">
+<title id="title">One ACL blocks Alice’s ping to Carol</title>
+<desc id="description">All three echo requests enter logical switch blue. The from-lport ACL drops only requests entering at alice-lsp and addressed to Carol. Alice can still ping Bob, and Bob can still ping Carol through r1.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#546b83"/></marker></defs>
+<rect x="1" y="1" width="958" height="348" rx="18" fill="#f6f9fd" stroke="#c5d4e4" stroke-width="1.5"/>
+<g font-family="system-ui, Arial, sans-serif" fill="#172c42">
+  <text x="32" y="45" font-size="25" font-weight="700">One ACL blocks Alice’s ping to Carol</text>
+  <text x="32" y="75" font-size="16" fill="#435b72">The rule checks IPv4 echo requests as they enter the blue logical switch.</text>
+
+  <rect x="337" y="96" width="286" height="227" rx="13" fill="#edf4ff" stroke="#a7bfdc" stroke-width="1.5"/>
+  <g font-size="15" font-weight="700">
+    <text x="47" y="121" fill="#435b72">PING REQUEST</text>
+    <text x="480" y="121" text-anchor="middle" fill="#245da8">BLUE · FROM-LPORT ACL</text>
+    <text x="688" y="121" fill="#435b72">OUTCOME</text>
+  </g>
+
+  <g fill="#fff" stroke="#aabed3" stroke-width="1.5">
+    <rect x="32" y="136" width="255" height="52" rx="9"/>
+    <rect x="32" y="198" width="255" height="52" rx="9"/>
+    <rect x="32" y="260" width="255" height="52" rx="9"/>
+  </g>
+  <g fill="none" stroke="#546b83" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M287 162 H337"/>
+    <path d="M287 224 H337"/>
+    <path d="M287 286 H337"/>
+    <path d="M623 162 H673"/>
+    <path d="M623 224 H673"/>
+    <path d="M623 286 H673"/>
+  </g>
+  <g font-size="16" font-weight="650">
+    <text x="47" y="157">Alice → Carol</text>
+    <text x="47" y="219">Alice → Bob</text>
+    <text x="47" y="281">Bob → Carol</text>
+    <text x="355" y="157">Match</text>
+    <text x="355" y="219">Different destination</text>
+    <text x="355" y="281">Different ingress port</text>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#435b72">
+    <text x="47" y="176">Destination 10.10.2.13</text>
+    <text x="47" y="238">Destination 10.10.1.12</text>
+    <text x="47" y="300">Destination 10.10.2.13</text>
+    <text x="355" y="176">alice-lsp, destination Carol</text>
+    <text x="355" y="238">alice-lsp, destination Bob</text>
+    <text x="355" y="300">bob-lsp, destination Carol</text>
+  </g>
+  <rect x="673" y="136" width="255" height="52" rx="9" fill="#fff0ef" stroke="#d58c89" stroke-width="1.5"/>
+  <rect x="673" y="198" width="255" height="52" rx="9" fill="#e4f5eb" stroke="#8dbb9e" stroke-width="1.5"/>
+  <rect x="673" y="260" width="255" height="52" rx="9" fill="#e4f5eb" stroke="#8dbb9e" stroke-width="1.5"/>
+  <g font-size="16" font-weight="700">
+    <text x="688" y="168" fill="#a33635">Drop on blue</text>
+    <text x="688" y="230" fill="#176341">Forward on blue</text>
+    <text x="688" y="292" fill="#176341">Forward via r1 to green</text>
+  </g>
+</g>
+</svg>

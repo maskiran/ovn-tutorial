@@ -6,13 +6,9 @@
 
 ### Drop one request path
 
-```text
-Figure 6A. An ACL on ingress to blue
+![Alice’s ping to Carol is dropped on blue. Alice can still ping Bob, and Bob can ping Carol through r1.](../images/ovn-acl-ping-paths.svg)
 
- Alice -> alice-lsp -> [ blue ACL ] -- request to Carol --> DROP
-                                   -- request to Bob ----> forward
- Bob   -> bob-lsp   -> [ blue ACL ] -- request to Carol --> forward via r1
-```
+*Figure 6A. An ACL on ingress to blue.*
 
 The `from-lport` direction in Figure 6A means the packet arrives **from** a logical port into the switch. A higher numerical priority wins among matching ACLs in the same stage and tier. This rule matches only Alice's IPv4 ICMP echo requests destined for Carol. ARP can still succeed. Run on the **Mac**.
 
